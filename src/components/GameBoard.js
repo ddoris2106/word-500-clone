@@ -2,7 +2,6 @@ import React from "react";
 import Grid from "./Grid";
 import { renderGrid } from "../hooks/renderGrid";
 import { useKeyPress } from "../hooks/useKeyPress";
-import { useStateAccess } from "../utils/state_access";
 
 // Setup Game Board
 // 8x5 grid next to a 8x3 grid
@@ -27,9 +26,6 @@ function GameBoard() {
 		6: "bg-appYellow",
 		7: "bg-appRed",
 	};
-
-	const guessGrid = renderGrid(gridData.guessGrid, bgColors);
-	const resultsGrid = renderGrid(gridData.resultsGrid, bgColors);
 
 	useKeyPress([
 		"A",
@@ -60,6 +56,9 @@ function GameBoard() {
 		"Z",
 		"_",
 	]);
+
+	const guessGrid = renderGrid(gridData.guessGrid, bgColors);
+	const resultsGrid = renderGrid(gridData.resultsGrid, bgColors);
 
 	return (
 		<div className="flex flex-row content-center justify-center w-full gap-x-4">
