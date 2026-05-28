@@ -1,4 +1,4 @@
-import { atom, selector } from "recoil";
+import { atom } from "recoil";
 
 const currentRow = atom({
 	key: "CurrentRowIndex",
@@ -19,7 +19,7 @@ const currentGuessState = atom({
 // Checks if guess is 5 letters long and has no special chacracters
 const validGuess = atom({
 	key: "validGuessState",
-	default: true,
+	default: false,
 });
 
 const validWord = atom({
