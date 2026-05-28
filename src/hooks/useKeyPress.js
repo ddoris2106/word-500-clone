@@ -8,8 +8,8 @@ Add handler to add to guessHistory state
  - also updates current Row  
 */
 
-export function useKeyPress(targetKeys, deps = []) {
-	const data = useStateAccess();
+export function useKeyPress(targetKeys) {
+	// const data = useStateAccess();
 	const { addToCurrentGuess, removeFromCurrentGuess, isValidSubmission } = useStateAccess();
 	// 	currentGuess;
 
@@ -35,7 +35,7 @@ export function useKeyPress(targetKeys, deps = []) {
 			}
 
 			// If key pressed is a backspace, call fucntion to remove last letter from state
-			else if (currentKey === "Backspace") {
+			else if (currentKey === "BACKSPACE") {
 				removeFromCurrentGuess();
 				console.log(`Backspace pressed and registered`);
 			}
@@ -48,5 +48,5 @@ export function useKeyPress(targetKeys, deps = []) {
 
 		window.addEventListener("keyup", onKeyUp);
 		return () => window.removeEventListener("keyup", onKeyUp);
-	}, deps);
+	}, [targetKeys, addToCurrentGuess, removeFromCurrentGuess, isValidSubmission]);
 }
