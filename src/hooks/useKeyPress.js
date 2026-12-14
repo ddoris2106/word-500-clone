@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useStateAccess } from "../utils/state_access";
+import { addLetter, removeLetter, isValidSubmission, isValidGuess } from "../utils/gameLogic";
 
 /*
 Add handlers to modify current Guess State
@@ -10,7 +10,8 @@ Add handler to add to guessHistory state
 
 export function useKeyPress(targetKeys) {
 	// const data = useStateAccess();
-	const { addToCurrentGuess, removeFromCurrentGuess, isValidSubmission } = useStateAccess();
+	// const { addToCurrentGuess, removeFromCurrentGuess, isValidSubmission } = useStateAccess();
+
 	// 	currentGuess;
 
 	// Functions to access state
@@ -31,12 +32,12 @@ export function useKeyPress(targetKeys) {
 
 			// Check if key pressed is a letter key, call fucntion to add to currentGuess state
 			if (letterKeys.includes(currentKey)) {
-				addToCurrentGuess(currentKey);
+				addLetter(currentKey);
 			}
 
 			// If key pressed is a backspace, call fucntion to remove last letter from state
 			else if (currentKey === "BACKSPACE") {
-				removeFromCurrentGuess();
+				removeLetter();
 				console.log(`Backspace pressed and registered`);
 			}
 
@@ -44,6 +45,9 @@ export function useKeyPress(targetKeys) {
 			else if (currentKey === "Enter") {
 				isValidSubmission();
 			}
+
+			// After every key input, check if it is a valid guess
+			isValidGuess();
 		}
 
 		window.addEventListener("keyup", onKeyUp);
