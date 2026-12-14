@@ -8,47 +8,28 @@ export function useStateAccess() {
 	const [isValidGuessState, setIsValidGuess] = useRecoilState(validGuess);
 	// const [currentGuessHistory, setCurrentGuessHistory] = useRecoilState(guessHistory);
 
-	const isValidGuess = () => {
-		// Check if guess is 5 letters long
-		if (currentGuess.length === 5) {
-			console.log("Guess contains 5 letters");
+	const getCurrentGuess = () => {
+		return currentGuess;
+	};
 
-			// Check if guess has underscore
-			if (currentGuess.includes("_")) {
-				console.log("Includes Underscore, guess not submitted");
+	const getValidGuessState = () => {
+		return isValidGuessState;
+	};
 
-				// Do not color
-				setIsValidGuess(false);
-			} else {
-				setIsValidGuess(true);
-			}
-		} else {
-			console.log("Guess not complete");
-		}
+	const setValidGuessState = (validGuessState) => {
+		setIsValidGuess(validGuessState);
 	};
 
 	// Add a letter to the current guess
 	const addToCurrentGuess = (currentKey) => {
 		console.log(`OLD GUESS: ${currentGuess}`);
 
-		// Check if guess curerntly has 5 letters
-		if (currentGuess.length === 5) {
-			console.log("Guess already contains 5 letters");
-			return;
-		}
-		// Add key to current Guess
-		else {
-			let newGuess = currentGuess + currentKey;
-			setCurrentGuess(newGuess);
-			console.log("Added key to guess");
+		// Add key to current Guess state
+		let newGuess = currentGuess + currentKey;
+		setCurrentGuess(newGuess);
+		console.log("Added key to guess");
 
-			console.log(newGuess);
-		}
-
-		// check for is valid guess
-		isValidGuess();
-
-		return "200";
+		console.log(newGuess);
 	};
 
 	// Remove the last letter from the current guess
@@ -62,20 +43,14 @@ export function useStateAccess() {
 		}
 	};
 
-	const isValidSubmission = () => {
-		// Check if it is a valid guess
-		if (isValidGuessState === false) {
-			console.log("Not a valid guess");
-			return;
-		} else {
-			// Check if word is in word list
-			// if in word list, add to guess History
-		}
-	};
+	// After a guess is submitted, add to guess History
+	const addToGuessHistory = (submittedGuess) => {};
 
 	return {
+		getCurrentGuess,
+		getValidGuessState,
+		setValidGuessState,
 		addToCurrentGuess,
 		removeFromCurrentGuess,
-		isValidSubmission,
 	};
 }
